@@ -1,0 +1,40 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CONSOLA_ACT1
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            //Declaracion de variables 
+            string nombre;
+            string edad;
+            string fechaNac;
+            string carrera;
+            string finalizar;
+
+            Console.WriteLine("Bienvenidos a UMI/Universidad Coppel");
+            Console.WriteLine("\nIngresar los datos que se te piden a continuacion: ");
+            Console.WriteLine("\nNombre completo: ");
+            nombre = Console.ReadLine();
+            Console.WriteLine("\nEdad: ");
+            edad = Console.ReadLine();
+            Console.WriteLine("\nFecha de Nacimiento (DD/MM/AAAA): ");
+            fechaNac = Console.ReadLine();
+            Console.WriteLine("\nCarrera a la que desea ingresar: ");
+            carrera = Console.ReadLine();
+
+            Console.WriteLine($"\n\n\nGracias {nombre} por formar parte de UMI/Universidad Coppel, Bienvenido a la carrera {carrera}.");
+            Console.WriteLine($"\nNombre: {nombre} ");
+            Console.WriteLine($"\nEdad: {edad}");
+            Console.WriteLine($"\nFecha de nacimiento: {fechaNac}");
+            Console.WriteLine($"\nCarrerra asignada: {carrera}");
+            Console.WriteLine("\n\n\n");
+            Console.ReadLine();
+        }
+    }
+}
