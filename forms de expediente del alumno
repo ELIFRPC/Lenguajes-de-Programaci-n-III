@@ -1,0 +1,66 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace actividad_1_forms
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+        //agregamos la funcion al comboBox para los estados 
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            string[] estados = {
+        "Aguascalientes", "Baja California", "Baja California Sur", "Campeche", "Chiapas",
+        "Chihuahua", "Ciudad de México", "Coahuila", "Colima", "Durango",
+        "Estado de México", "Guanajuato", "Guerrero", "Hidalgo", "Jalisco",
+        "Michoacán", "Morelos", "Nayarit", "Nuevo León", "Oaxaca",
+        "Puebla", "Querétaro", "Quintana Roo", "San Luis Potosí", "Sinaloa",
+        "Sonora", "Tabasco", "Tamaulipas", "Tlaxcala", "Veracruz",
+        "Yucatán", "Zacatecas"
+    };
+
+            comboBoxEstados.Items.AddRange(estados);
+        }
+
+       
+        private void btnGuardar_Click(object sender, EventArgs e)
+        {
+            // Validar que todos los campos estén llenos
+            if (string.IsNullOrWhiteSpace(txtNombre.Text) ||
+                string.IsNullOrWhiteSpace(txtFecha.Text) ||
+                string.IsNullOrWhiteSpace(txtDireccion.Text) ||
+                comboBoxEstados.SelectedIndex == -1 ||
+                (!radioMatutino.Checked && !radioVespertino.Checked))
+            {
+                MessageBox.Show("Por favor, completa todos los campos.", "Advertencia");
+                return;
+            }
+
+            // creamos las variables y de donde tomaran los datos 
+            string nombre = txtNombre.Text;
+            string fecha = txtFecha.Text;
+            string direccion = txtDireccion.Text;
+            string estado = comboBoxEstados.SelectedItem.ToString();
+            string horario = radioMatutino.Checked ? "Matutino" : "Vespertino";
+
+            // creamos otra variable con la funcion de mensaje de caja para que muestre lo que se registro  
+            string resumen = $"Nombre: {nombre}\n" +
+                             $"Fecha de nacimiento: {fecha}\n" +
+                             $"Dirección: {direccion}\n" +
+                             $"Estado: {estado}\n" +
+                             $"Horario: {horario}";
+
+            MessageBox.Show("Expediente guardado:\n\n" + resumen, "Confirmación");
+        }
+    }
+}
